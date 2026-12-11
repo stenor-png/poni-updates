@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poni: planner di notch MacBook</title>
+<meta name="claude:search" content="Draft marketing landing page for Poni, a Mac app that turns the MacBook notch into a daily planner with tasks, a focus timer and calendar. Visitors read the features, watch an animated demo of the panel dropping from the notch, compare pricing and read an FAQ, in English, Indonesian, Javanese or Sundanese. Warm coral and mint colours over a dusk wallpaper, like an indie Mac app website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: an indie Mac app launch page, friendly and calm
+   IDEA the top edge of a MacBook screen, with the Poni panel dropping out of the notch
+   PICTURE a large glass panel hanging from the notch over a dusk wallpaper: tasks, focus ring, agenda
+   COLOUR Poni coral #ff856b leads, mint #73d1ad supports, deep ink panel; white or night ground
+   TYPE Plus Jakarta Sans 800 display + 400/500 text
+   LAYOUT laptop: title band across the top, screen picture full width beneath; phone: title, picture, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121019);--ink:light-dark(#1b1622,#f3eef6);--mute:light-dark(#5d5566,#b3a9bb);--line:light-dark(#ece6ee,#2a2533);--soft:light-dark(#fff1ec,#1d1824);--coral:#ff856b;--coralink:light-dark(#d2533a,#ff9c86);--mint:#73d1ad;--panel:#17131d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);z-index:5}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;text-decoration:none}
+.logo svg{width:28px;height:28px}
+nav .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--mute);font-weight:500}
+nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid transparent;white-space:nowrap}
+.btn.main{background:var(--coral);color:#24110c}
+.btn.main:hover{background:#ff9a84}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--coral)}
+.btn:focus-visible,nav a:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;max-width:1200px;margin:0 auto 32px}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 4px}
+.lead{font-size:17px;color:var(--mute);margin:0 0 20px;max-width:46ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.small{font-size:14px;color:var(--mute);margin:12px 0 0}
+.screen{max-width:1200px;margin:0 auto;border-radius:22px 22px 0 0;background:#0e0c12;padding:12px 12px 0;box-shadow:0 0 0 1px #00000022}
+.wall{position:relative;border-radius:12px 12px 0 0;overflow:hidden;height:calc(430px * var(--k,1));background:#121826}
+.scene{position:absolute;left:0;top:0;width:1040px;height:430px;transform-origin:0 0;transform:scale(var(--k,1));overflow:hidden;font-family:Inter,-apple-system,system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 30% 18%,#FF9A76 0,rgba(255,154,118,0) 28%),radial-gradient(circle at 62% 30%,#7C6CFF 0,rgba(124,108,255,0) 30%),radial-gradient(circle at 48% 8%,#3FC6D9 0,rgba(63,198,217,0) 22%),radial-gradient(circle at 80% 70%,#F2C14E 0,rgba(242,193,78,0) 30%),linear-gradient(160deg,#24324A 0%,#121826 75%)}
+.mbar{position:absolute;top:0;left:0;right:0;height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:rgba(20,26,33,.25);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-size:13px;color:rgba(255,255,255,.92)}
+.mbar>div{display:flex;gap:20px;align-items:center}
+.mbar>div:last-child{gap:16px}
+.shell{position:absolute;top:0;left:140px;width:760px;height:360px;will-change:clip-path;clip-path:inset(0 216px 328px 216px round 0 0 10px 10px);transition:clip-path .34s cubic-bezier(.32,.72,0,1)}
+.shell.open{clip-path:inset(0 0 0 0 round 0 0 26px 26px);transition:clip-path .62s linear(0,.023,.081,.162,.257,.358,.458,.554,.642,.722,.791,.85,.9,.939,.971,.995,1.013,1.025,1.033,1.037,1.038,1.038,1.036,1.033,1.029,1.025,1.021,1.018,1.014,1.011,1.008,1.006,1.004,1.003,1.001,1)}
+.glass{position:absolute;inset:0;background:rgba(28,30,40,.3);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.12),inset 1px 0 0 rgba(255,255,255,.16),inset -1px 0 0 rgba(255,255,255,.16);border-radius:0 0 26px 26px}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 80%,rgba(255,255,255,.06))}
+.blk{position:absolute;inset:0;background:#000;opacity:1;transition:opacity .3s ease-in .05s}
+.shell.open .blk{opacity:0;transition:opacity .28s ease-out}
+.wing{position:absolute;top:0;left:216px;width:328px;height:32px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;transition:opacity .22s ease-out .22s}
+.wing span{display:flex;align-items:center;gap:6px}
+.shell.open .wing{opacity:0;transition:opacity .06s}
+.content{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:0 14px 14px;opacity:0;transform:translate3d(0,-10px,0) scale(.96);filter:blur(6px);transition:opacity .14s ease-in,transform .3s cubic-bezier(.32,.72,0,1),filter .14s}
+.shell.open .content{opacity:1;transform:none;filter:blur(0);transition:opacity .3s ease-out .08s,transform .62s linear(0,.023,.081,.162,.257,.358,.458,.554,.642,.722,.791,.85,.9,.939,.971,.995,1.013,1.025,1.033,1.037,1.038,1.038,1.036,1.033,1.029,1.025,1.021,1.018,1.014,1.011,1.008,1.006,1.004,1.003,1.001,1) .03s,filter .32s ease-out .08s}
+.hdr{height:32px;display:flex;align-items:center;gap:10px;padding:0 10px}
+.itabs{display:flex;gap:4px}
+.itab{width:30px;height:24px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.62)}
+.itab.on{background:rgba(255,255,255,.2);color:#fff}
+.hb{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center}
+.tiles{flex:1;display:flex;gap:10px;min-height:0}
+.tile{background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.08);border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.art{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#F2C14E 0%,#FF856B 55%,#7C6CFF 100%);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.bar{height:4px;border-radius:2px;background:rgba(255,255,255,.15);overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:2px;transition:width 1s linear}
+.ctl{display:flex;justify-content:center;align-items:center;gap:22px}
+.play{width:40px;height:40px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center}
+.trow{display:flex;align-items:center;gap:8px;padding:4px 0;max-height:28px;overflow:hidden;transition:max-height .35s ease .25s,opacity .3s ease .25s,padding .35s ease .25s}
+.trow.gone{max-height:0;opacity:0;padding:0}
+.chk{width:18px;height:18px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.6px rgba(255,255,255,.6);display:grid;place-items:center;transition:background .2s,box-shadow .2s}
+.trow.done .chk{background:#73D1AD;box-shadow:none}
+.trow.done .chk::after{content:"";width:8px;height:4px;border:2px solid #10302a;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.trow.done .tt{text-decoration:line-through;color:rgba(255,255,255,.5)}
+.tt{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm{margin-left:auto;font-size:10px;white-space:nowrap}
+.ring{transition:stroke-dashoffset .3s linear}
+.cta{border-radius:999px;padding:7px 16px;background:#FF856B;color:#000;font-size:12px;font-weight:700;transition:transform .15s}
+.press-fx{transform:scale(.94)}
+.cur{position:absolute;left:0;top:0;width:22px;height:22px;margin:-2px 0 0 -4px;z-index:9;transition-property:transform;transition-timing-function:cubic-bezier(.45,.05,.25,1);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.cur path{transition:transform .14s;transform-origin:5px 3px}
+.cur.press path{transform:scale(.82)}
+@media(prefers-reduced-motion:reduce){.shell,.shell.open,.content,.shell.open .content,.blk,.wing{transition:none}}
+.sample{max-width:1200px;margin:10px auto 0;font-size:13px;color:var(--mute)}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin-top:28px}
+.feat svg{width:40px;height:40px;margin-bottom:10px}
+.feat p{margin:0;color:var(--mute);font-size:15px}
+.intro{max-width:60ch;color:var(--mute);margin:0}
+.ai{background:var(--soft)}
+.ai .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.chat{background:var(--panel);color:#f2ecf5;border-radius:20px;padding:18px;display:grid;gap:10px;font-size:15px}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px}
+.msg.me{justify-self:end;background:var(--coral);color:#24110c;border-bottom-right-radius:4px}
+.msg.bot{background:#ffffff14;border-bottom-left-radius:4px}
+.msg code{font-size:13px;color:var(--mint)}
+.price .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.plan{border:2px solid var(--coral);border-radius:24px;padding:28px;background:var(--bg)}
+.plan .amt{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 4px}
+.plan .amt b{font-size:clamp(48px,7vw,72px);line-height:1;letter-spacing:-.03em}
+.plan .amt s{color:var(--mute);font-size:22px}
+.plan ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:8px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%2314302a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.badge{display:inline-block;background:var(--soft);color:var(--coralink);font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px}
+.vs{width:100%;border-collapse:collapse;font-size:15px}
+.vs th,.vs td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.vs th{font-size:14px;color:var(--mute);font-weight:600}
+.vs td.n{white-space:nowrap}
+.vs tr.us td{font-weight:700}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;min-height:44px;display:flex;align-items:center}
+.faq details p{margin:6px 0 0;color:var(--mute);max-width:70ch}
+.faq .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
+.end{background:var(--coral);color:#24110c;text-align:left}
+.end .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.end h2{margin:0}
+.end .btn.main{background:#24110c;color:#fff}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+@media(max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.price .grid,.ai .grid,.faq .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .links{display:none}nav .btn{margin-left:auto}.feats{grid-template-columns:minmax(0,1fr)}.menubar .r{display:none}.vs{font-size:13px}.vs th,.vs td{padding:8px 4px}}
+.lang{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.lang button{font:inherit;font-size:13px;font-weight:700;min-height:36px;min-width:40px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--mute);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--coral);color:#24110c}
+.lang button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+@media(max-width:600px){nav{gap:10px}.lang button{min-width:34px;padding:0 6px}nav .btn{padding:10px 14px}}
+/* Panduan instal (Gatekeeper) */
+.install .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:st;list-style:none;padding:0;margin:0}
+.steps li{display:flex;flex-direction:column;gap:12px}
+.steps h3{margin:0;font-size:17px;display:flex;gap:10px;align-items:baseline}
+.steps h3::before{counter-increment:st;content:counter(st);flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--coral);color:#24110c;font-size:14px;font-weight:800}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+.shot{aspect-ratio:4/3;border-radius:18px;background:linear-gradient(150deg,#3b4170,#7d5a7e 60%,#c77d6e);display:grid;place-items:center;padding:14px;position:relative;overflow:hidden}
+.mwin{width:100%;background:#f5f3f6;color:#1d1a21;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.35);font:12px/1.35 Inter,system-ui,sans-serif;overflow:hidden}
+@media (prefers-color-scheme:dark){.mwin{background:#2a2730;color:#f1edf4}}
+.mwin .tb{display:flex;gap:6px;padding:8px 10px;align-items:center;border-bottom:1px solid rgba(127,127,127,.2)}
+.mwin .tb i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.mwin .tb i:nth-child(2){background:#febc2e}.mwin .tb i:nth-child(3){background:#28c840}
+.mwin .tb span{margin-left:auto;margin-right:auto;font-weight:600;font-size:11px;opacity:.7}
+.dmg{display:flex;align-items:center;justify-content:space-around;padding:22px 10px}
+.ico{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px}
+.ico .app{width:48px;height:48px;border-radius:12px;background:#17131d;display:grid;place-items:center}
+.ico .fold{width:52px;height:42px;border-radius:6px;background:linear-gradient(#7cc0f5,#4a9be0);position:relative}
+.ico .fold::before{content:"";position:absolute;left:4px;top:-6px;width:20px;height:8px;border-radius:3px 3px 0 0;background:#7cc0f5}
+.arrow{font-size:26px;color:var(--coral);font-weight:800}
+.dlg{width:74%;text-align:center;padding:10px 12px 10px}
+.dlg .warn{width:34px;height:34px;margin:0 auto 6px;position:relative}
+.dlg .warn .app{width:34px;height:34px;border-radius:10px;background:#17131d;display:grid;place-items:center}
+.dlg .warn b{position:absolute;right:-6px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#f5b400;color:#1d1a21;font-size:13px;display:grid;place-items:center}
+.dlg h4{margin:0 0 4px;font-size:13px}
+.dlg p{margin:0 0 8px;font-size:10px;opacity:.75}
+.dlg .bt{display:grid;gap:6px}
+.dlg .bt span,.set .row span.b{display:block;padding:5px 8px;border-radius:7px;background:rgba(127,127,127,.18);font-weight:600;font-size:11px}
+.dlg .bt span.pri{background:#2f7cf6;color:#fff}
+.hl{outline:3px solid var(--coral);outline-offset:2px;position:relative}
+.set{display:grid;grid-template-columns:38% 62%;min-height:150px}
+.set .side{background:rgba(127,127,127,.1);padding:8px 6px;display:grid;gap:3px;align-content:start;font-size:10.5px}
+.set .side span{padding:3px 6px;border-radius:5px}
+.set .side span.on{background:#2f7cf6;color:#fff}
+.set .main{padding:10px;display:grid;gap:8px;align-content:start}
+.set .main h5{margin:0;font-size:12px}
+.set .row{display:grid;gap:6px;padding:8px;border-radius:8px;background:rgba(127,127,127,.12);font-size:10.5px}
+.set .row span.b{justify-self:start}
+.gcur{position:absolute;width:22px;height:22px;right:-16px;bottom:-18px}
+.ok{display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-align:center;font:600 13px/1.3 Inter,system-ui,sans-serif}
+.ok .notch{width:150px;height:64px;background:#17131d;border-radius:0 0 18px 18px;display:flex;gap:5px;padding:10px;align-items:flex-end}
+.ok .notch i{flex:1;height:30px;border-radius:6px;background:rgba(255,255,255,.18)}.ok .notch i:first-child{background:var(--coral)}
+.note{margin-top:22px;padding:14px 18px;border-radius:16px;background:var(--soft);font-size:15px}
+.note b{color:var(--coralink)}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.install .head{grid-template-columns:1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="4" width="24" height="20" rx="6" fill="#ff856b"/><path d="M9 4h10v4a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z" fill="#17131d"/><circle cx="14" cy="17" r="3" fill="#73d1ad"/></svg>Poni</a>
+  <div class="links"><a href="#features" data-k="nf">Features</a><a href="#ai" data-k="na">AI</a><a href="#pricing" data-k="np">Pricing</a><a href="#instal" data-k="ni">Install</a><a href="#faq" data-k="nq">FAQ</a></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" title="English">EN</button><button type="button" data-l="id" title="Bahasa Indonesia">ID</button><button type="button" data-l="jv" title="Basa Jawa">JV</button><button type="button" data-l="su" title="Basa Sunda">SU</button></div>
+  <a class="btn main" href="#pricing" data-k="nt">Try free</a>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="top">
+    <h1 data-k="h1">Your whole day, tucked into the notch.</h1>
+    <div>
+      <p class="lead" data-k="lead">Poni turns the MacBook notch into a calm planner. Hover the notch or press ⌥Space, and your tasks, focus timer and agenda drop down. Move the cursor away and they're gone.</p>
+      <div class="cta"><a class="btn main" href="https://stenor-png.github.io/poni-updates/Poni.dmg" data-k="c1">Try free for 14 days</a><a class="btn ghost" href="https://lynk.id/" data-buy data-k="c2">Buy for Rp89k</a></div>
+      <p class="small" data-k="req">macOS 14 Sonoma or later. One payment, no subscription.</p>
+    </div>
+  </div>
+  <div class="screen" role="img" aria-label="Animated demo: the Poni panel drops from the MacBook notch, a task is ticked, a focus timer starts, then the panel tucks back into the notch">
+    <div class="wall" id="wall">
+      <div class="scene" id="scene">
+        <div class="mbar"><div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg><b style="font-weight:600">Finder</b><span>File</span><span>Edit</span><span>View</span></div><div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF856B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg><span id="clk"></span></div></div>
+        <div class="shell" id="shell">
+          <div class="glass"></div><div class="blk"></div>
+          <div class="wing" id="wing"></div>
+          <div class="content" id="content"></div>
+        </div>
+        <svg class="cur" id="cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </div>
+  <p class="sample" data-k="sample">Sample tasks and events shown.</p>
+</header>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <h2 data-k="fh">A planner that stays out of the way</h2>
+    <p class="intro" data-k="fi">Poni lives in the menu bar and the notch, with no Dock icon and no window to lose. Everything you need for today is one hover away.</p>
+    <div class="feats">
+      <div class="feat"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="28" rx="8" fill="#ff856b"/><path d="M12 17l3 3 6-6M12 26h16" stroke="#24110c" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 data-k="f1h">Today, without the guilt</h3><p data-k="f1p">Unfinished tasks roll to tomorrow on their own. Swipe a task left to push it a day.</p></div>
+      <div class="feat"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="15" fill="#73d1ad"/><path d="M20 12v9l6 4" stroke="#14302a" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><h3 data-k="f2h">Focus timer by the notch</h3><p data-k="f2p">Pomodoro or stopwatch, with ambient sounds. Time left stays visible beside the notch.</p></div>
+      <div class="feat"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="9" fill="#ff856b"/><path d="M13 20h14M20 13v14" stroke="#24110c" stroke-width="2.6" stroke-linecap="round" transform="rotate(45 20 20)"/></svg><h3 data-k="f3h">Gentle nudges</h3><p data-k="f3p">Open a distracting app during focus and Poni gives you a quiet tap on the shoulder.</p></div>
+      <div class="feat"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="30" height="27" rx="7" fill="#73d1ad"/><path d="M5 16h30M13 5v6M27 5v6" stroke="#14302a" stroke-width="2.6" stroke-linecap="round"/></svg><h3 data-k="f4h">Calendar and flights</h3><p data-k="f4p">Today's events at a glance, plus a countdown and leave-for-the-airport reminder for flights.</p></div>
+      <div class="feat"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="11" y="4" width="18" height="32" rx="5" fill="#ff856b"/><path d="M16 30h8" stroke="#24110c" stroke-width="2.6" stroke-linecap="round"/></svg><h3 data-k="f5h">Synced with Reminders</h3><p data-k="f5p">Two-way sync with Apple Reminders, so tasks show up on your iPhone and Watch too.</p></div>
+      <div class="feat"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 14h28v18a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#73d1ad"/><rect x="12" y="5" width="16" height="12" rx="3" fill="#ff856b"/></svg><h3 data-k="f6h">A shelf for little things</h3><p data-k="f6p">Recent clipboard items, files you park for later, and bookmarks, right under the notch.</p></div>
+      <div class="feat"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="14" y="4" width="12" height="20" rx="6" fill="#ff856b"/><path d="M9 19a11 11 0 0 0 22 0M20 30v6" stroke="#73d1ad" stroke-width="3" fill="none" stroke-linecap="round"/></svg><h3 data-k="f7h">Quick add, by voice or shorthand</h3><p data-k="f7p">Dictate a task, or type <b>Meeting #Work !tomorrow @10</b> and Poni files it for you.</p></div>
+      <div class="feat"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#73d1ad"/><path d="M5 20h30M20 5c5 5 5 25 0 30M20 5c-5 5-5 25 0 30" stroke="#14302a" stroke-width="2.2" fill="none"/></svg><h3 data-k="f8h">English and Bahasa Indonesia</h3><p data-k="f8p">Switch languages any time, and pick which display the panel appears on.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ai" id="ai">
+  <div class="wrap grid">
+    <div>
+      <h2 data-k="aih">Let your AI assistant plan with you</h2>
+      <p class="intro" data-k="aii">Poni includes a local MCP server. Connect it to Claude or another AI app, and it can read and update your tasks, notes and agenda. Everything stays on your Mac.</p>
+    </div>
+    <div class="chat" aria-label="Example conversation with an AI assistant">
+      <div class="msg me" data-k="m1">Move everything I didn't finish today to Thursday morning.</div>
+      <div class="msg bot" data-k="m2">Done. 3 tasks moved to Thu 10 Dec at 09:00 via <code>poni.update_tasks</code>.</div>
+      <div class="msg me" data-k="m3">What's left before my flight?</div>
+      <div class="msg bot" data-k="m4">Two tasks and the bank call at 15:00. Leave for the airport by 17:15.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band price" id="pricing">
+  <div class="wrap grid">
+    <div class="plan">
+            <div class="amt"><b>Rp89rb</b><span data-k="once">one-time</span></div>
+      <ul>
+        <li data-k="l1">All features, every 1.x update included</li>
+        <li data-k="l2">Use it on 2 of your own Macs</li>
+        <li data-k="l3">14-day free trial, no card needed</li>
+        <li data-k="l4">7-day money-back guarantee</li>
+        <li data-k="l5">Pay via Lynk: QRIS, e-wallet or bank transfer</li>
+      </ul>
+      <div class="cta"><a class="btn main" href="https://lynk.id/" data-buy data-k="buy">Buy Poni</a><a class="btn ghost" href="https://stenor-png.github.io/poni-updates/Poni.dmg" data-k="dl">Download trial</a></div>
+    </div>
+    <div>
+      <h2 data-k="ph">Pay once, plan forever</h2>
+      <p class="intro" data-k="pi">No subscription and no account. Here is how Poni compares with other notch apps.</p>
+      <div class="scroll">
+      <table class="vs">
+        <thead><tr><th data-k="tha">App</th><th data-k="thp">Price</th><th data-k="tht">Free trial</th></tr></thead>
+        <tbody>
+          <tr class="us"><td>Poni</td><td class="n">Rp89rb</td><td data-k="d14">14 days</td></tr>
+          <tr><td>NotchNook</td><td class="n" data-k="nook">$24, or $3/month</td><td data-k="yes">Yes</td></tr>
+          <tr><td>NotchOwl</td><td class="n">$39 ($12 early-bird)</td><td data-k="no">No</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="small" data-k="pn">Competitor prices as listed in December 2026.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band install" id="instal">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-k="ih">Cara instal Poni</h2>
+      <p class="intro" data-k="ii">Poni dijual langsung, bukan lewat App Store. Karena itu, saat pertama dibuka macOS akan minta konfirmasi sekali. Ikuti 4 langkah ini, cukup sekali saja.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="shot" aria-hidden="true"><div class="mwin"><div class="tb"><i></i><i></i><i></i><span>Poni</span></div>
+          <div class="dmg"><div class="ico"><div class="app"><svg width="30" height="30" viewBox="0 0 28 28"><rect x="2" y="4" width="24" height="20" rx="6" fill="#ff856b"/><path d="M9 4h10v4a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z" fill="#17131d"/><circle cx="14" cy="17" r="3" fill="#73d1ad"/></svg></div>Poni</div><div class="arrow">→</div><div class="ico"><div class="fold"></div>Applications</div></div>
+        </div></div>
+        <h3 data-k="s1h">Seret ke Applications</h3>
+        <p data-k="s1p">Buka <b>Poni.dmg</b> yang kamu unduh, lalu seret ikon Poni ke folder <b>Applications</b>. Jangan jalankan langsung dari jendela dmg.</p>
+      </li>
+      <li>
+        <div class="shot" aria-hidden="true"><div class="mwin dlg">
+          <div class="warn"><div class="app"><svg width="24" height="24" viewBox="0 0 28 28"><rect x="2" y="4" width="24" height="20" rx="6" fill="#ff856b"/><path d="M9 4h10v4a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z" fill="#17131d"/></svg></div><b>!</b></div>
+          <h4>“Poni” tidak dibuka</h4>
+          <p>Apple tidak dapat memverifikasi bahwa “Poni” bebas dari malware…</p>
+          <div class="bt"><span class="pri hl">Selesai</span><span>Pindahkan ke Tong Sampah</span></div>
+        </div></div>
+        <h3 data-k="s2h">Buka, lalu klik Selesai</h3>
+        <p data-k="s2p">Buka Poni dari Launchpad atau folder Applications. macOS akan menahannya dulu. Klik <b>Selesai</b>, <u>bukan</u> Pindahkan ke Tong Sampah.</p>
+      </li>
+      <li>
+        <div class="shot" aria-hidden="true"><div class="mwin"><div class="tb"><i></i><i></i><i></i><span>Privasi &amp; Keamanan</span></div>
+          <div class="set"><div class="side"><span>Wi-Fi</span><span>Bluetooth</span><span>Umum</span><span>Notifikasi</span><span class="on">Privasi &amp; Keamanan</span><span>Touch ID</span></div>
+          <div class="main"><h5>Keamanan</h5><div class="row">“Poni” diblokir untuk melindungi Mac Anda.<span class="b hl">Tetap Buka<svg class="gcur" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div></div></div>
+        </div></div>
+        <h3 data-k="s3h">Klik Tetap Buka</h3>
+        <p data-k="s3p">Buka <b>Pengaturan Sistem → Privasi &amp; Keamanan</b>, gulir ke bagian <b>Keamanan</b>, lalu klik <b>Tetap Buka</b> di samping tulisan Poni.</p>
+      </li>
+      <li>
+        <div class="shot" aria-hidden="true"><div class="ok"><div class="notch"><i></i><i></i><i></i></div><span data-k="s4o">Poni turun dari notch 🎉</span></div></div>
+        <h3 data-k="s4h">Konfirmasi, selesai</h3>
+        <p data-k="s4p">Klik <b>Tetap Buka</b> sekali lagi dan masukkan password Mac atau Touch ID. Poni terbuka dan menyapamu dengan layar sambutan.</p>
+      </li>
+    </ol>
+    <p class="note" data-k="in">Ini <b>cuma sekali</b>. Update berikutnya terpasang otomatis dari dalam Poni, tanpa langkah ini lagi. Di macOS berbahasa Inggris, tombolnya bernama <b>Open Anyway</b>. Di macOS 14 Sonoma kamu juga bisa klik kanan Poni lalu pilih <b>Buka</b>.</p>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap grid">
+    <h2 data-k="qh">Questions</h2>
+    <div>
+      <details open><summary data-k="q1">Which Macs does Poni work on?</summary><p data-k="a1">Any Mac running macOS 14 Sonoma or later. It's designed around the MacBook notch, and you can choose which display the panel opens on.</p></details>
+      <details><summary data-k="q2">Where is my data stored?</summary><p data-k="a2">On your Mac only. Tasks live in a local file, and nothing is sent to a server. Reminders and Calendar sync go through Apple's own apps.</p></details>
+      <details><summary data-k="q3">What happens when the trial ends?</summary><p data-k="a3">Your tasks, notes and settings stay safe on your Mac. The Poni panel stays locked until you enter a license key.</p></details>
+      <details><summary data-k="q4">How do I get my license key?</summary><p data-k="a4">After paying on Lynk you receive a key starting with PONI-. Open Poni, click the ✓ icon in the menu bar → Enter license key, paste it, done. It works offline and on 2 of your Macs.</p></details>
+      <details><summary data-k="q5">Is it on the Mac App Store?</summary><p data-k="a5">Not yet. Poni is sold directly so every feature, like Now Playing and the clipboard shelf, can stay in. That's also why macOS asks you to confirm once on first launch. See the install guide above.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band end">
+  <div class="wrap"><h2 data-k="eh">Give your notch something to do.</h2><a class="btn main" href="https://stenor-png.github.io/poni-updates/Poni.dmg" data-k="eb">Try Poni free</a></div>
+</section>
+
+<footer><span>© 2026 Poni</span><span data-k="foot">Privacy · Terms · Refunds · Support</span></footer>
+<script>
+{
+const T={
+en:{left:"tasks left today",see:"See all tasks →",focus:"Focus",start:"Start focus",pause:"Pause",next:"Next: Design review 13:00",fly:"Departs in 2 h 9 m",flyW:"2 h 9 m",music:"♪ Playing · Spotify",
+ days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+ tasks:[["Send proposal","17:00"],["Pay bills","12:00"],["Learn Swift","#Study"],["Evening workout",""],["Reply to Dina",""],["Plan next week","carried"]]},
+id:{left:"tugas lagi hari ini",see:"Lihat semua tugas →",focus:"Fokus",start:"Mulai fokus",pause:"Jeda",next:"Berikutnya: Review desain 13.00",fly:"Terbang 2 j 9 m lagi",flyW:"2 j 9 m",music:"♪ Sedang diputar · Spotify",
+ days:["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],
+ tasks:[["Kirim proposal","17.00"],["Bayar tagihan","12.00"],["Belajar Swift","#Belajar"],["Olahraga sore",""],["Balas chat Dina",""],["Rencanakan minggu depan","terbawa"]]},
+jv:{left:"tugas kari dina iki",see:"Deleng kabeh tugas →",focus:"Fokus",start:"Wiwit fokus",pause:"Lerenan",next:"Sabanjure: Review desain 13.00",fly:"Mabur 2 j 9 m maneh",flyW:"2 j 9 m",music:"♪ Lagi diputer · Spotify",
+ days:["Minggu","Senen","Selasa","Rebo","Kemis","Jemuwah","Setu"],
+ tasks:[["Ngirim proposal","17.00"],["Mbayar tagihan","12.00"],["Sinau Swift","#Sinau"],["Olahraga sore",""],["Bales chat Dina",""],["Rencana minggu ngarep","saka wingi"]]},
+su:{left:"tugas deui poé ieu",see:"Tingali sadaya tugas →",focus:"Fokus",start:"Mimitian fokus",pause:"Eureun heula",next:"Salajengna: Review desain 13.00",fly:"Ngapung 2 j 9 m deui",flyW:"2 j 9 m",music:"♪ Keur diputer · Spotify",
+ days:["Minggu","Senén","Salasa","Rebo","Kemis","Jumaah","Saptu"],
+ tasks:[["Ngirim proposal","17.00"],["Mayar tagihan","12.00"],["Diajar Swift","#Diajar"],["Olahraga sonten",""],["Bales chat Dina",""],["Rencana minggu hareup","ti kamari"]]}
+};
+const $=id=>document.getElementById(id);
+const wall=$('wall'),scene=$('scene'),shell=$('shell'),content=$('content'),wing=$('wing'),cur=$('cur');
+let lang='en',done=[],run=false,left=25*60,mpos=102,iv=null;
+const L=()=>T[lang]||T.en;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const fmt2=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const ic=(d,w=14)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const TABS=['M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z','M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01','M4 5h16v15H4zM9 5v15M15 5v15','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4','M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5','M3 13l3-8h12l3 8v6H3zM3 13h5l1 2h6l1-2h5'];
+const HB=['M5 17a7 7 0 0 1 14 0M2 20h20M12 3v4M4.5 9.5l1.5 1.5M19.5 9.5L18 11','M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z','M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3','M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.4-9-7.4z','M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0','M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1'];
+const C=314.16;
+function taskRows(){
+  const d=L();
+  return d.tasks.map((t,i)=>({t,i})).filter(o=>!done.includes(o.i)).slice(0,4).map(({t,i})=>`<div class="trow" data-i="${i}"><span class="chk"></span><span class="tt">${esc(t[0])}</span><span class="tm" style="color:${t[1]&&!t[1].startsWith('#')&&!/\d/.test(t[1])?'#FF9A85':'rgba(255,255,255,.55)'}">${esc(t[1])}</span></div>`).join('');
+}
+function render(){
+  const d=L(),now=new Date();
+  const cnt=d.tasks.length-done.length;
+  content.innerHTML=`<div class="hdr"><div class="itabs">${TABS.map((p,i)=>`<span class="itab${i?'':' on'}">${ic(p)}</span>`).join('')}</div><span style="flex:1"></span>${HB.map(p=>`<span class="hb">${ic(p,13)}</span>`).join('')}</div>
+<div class="tiles">
+ <div class="tile" style="flex:0 0 176px;justify-content:space-between"><div style="display:flex;flex-direction:column;gap:8px"><div class="art"></div><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">Gajah</span><span style="font-size:12px;color:rgba(255,255,255,.65)">Tulus</span><span style="font-size:10px;color:#73D1AD;font-weight:600">${esc(d.music)}</span></div></div>
+  <div style="display:flex;flex-direction:column;gap:4px"><div class="bar"><i id="mbar" style="width:${(mpos/238*100).toFixed(1)}%"></i></div><div style="display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums"><span id="mpos">${fmt(mpos)}</span><span>3:58</span></div></div>
+  <div class="ctl"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5L9 12l10 7zM5 5h2.5v14H5z"/></svg><span class="play"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg></span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5l10 7-10 7zM16.5 5H19v14h-2.5z"/></svg></div></div>
+ <div class="tile" style="flex:1 1 0"><div style="display:flex;align-items:baseline;gap:6px"><span id="cnt" style="font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1">${cnt}</span><span style="font-size:12px;color:rgba(255,255,255,.65)">${esc(d.left)}</span></div><div id="tl" style="display:flex;flex-direction:column;gap:2px">${taskRows()}</div><span style="margin-top:auto;font-size:12px;font-weight:600;color:#FF856B">${esc(d.see)}</span></div>
+ <div class="tile" style="flex:0 0 150px;align-items:center;justify-content:space-between"><span class="lbl" style="align-self:flex-start">${esc(d.focus)}</span><div style="position:relative;width:104px;height:104px"><svg width="104" height="104" viewBox="0 0 112 112" style="transform:rotate(-90deg)"><circle cx="56" cy="56" r="50" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="8"/><circle id="ring" class="ring" cx="56" cy="56" r="50" fill="none" stroke="#FF856B" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${(C*(1-left/1500)).toFixed(1)}"/></svg><div id="lab" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums">${fmt2(left)}</div></div><span class="cta" id="cta">${esc(run?d.pause:d.start)}</span></div>
+ <div style="flex:0 0 140px;display:flex;flex-direction:column;gap:10px"><div class="tile" style="flex:1;gap:2px"><span style="font-size:11px;font-weight:700;color:#FF856B;text-transform:uppercase;letter-spacing:.04em">${esc(d.days[now.getDay()])}</span><span style="font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1">${now.getDate()}</span><span style="font-size:11px;color:rgba(255,255,255,.75);margin-top:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d.next)}</span></div>
+ <div class="tile" style="flex:1;gap:2px;background:linear-gradient(160deg,rgba(110,168,254,.32),rgba(110,168,254,.12))"><span style="font-size:11px;font-weight:700;color:#A9C8FF">✈ GA 408</span><span style="font-size:18px;font-weight:700;letter-spacing:-.02em">CGK → DPS</span><span style="font-size:11px;color:rgba(255,255,255,.8);margin-top:auto">${esc(d.fly)}</span></div></div>
+</div>`;
+  renderWing();
+}
+function renderWing(){
+  const d=L();
+  wing.innerHTML=run
+    ?`<span><svg width="13" height="13" viewBox="0 0 24 24" fill="#FF856B"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-4 2-5 0 2 1 3 2 3 0-4 0-6 1-9z"/></svg></span><span id="wl">${fmt2(left)}</span>`
+    :`<span><svg width="14" height="14" viewBox="0 0 24 24" fill="#6EA8FE"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span><span>${esc(d.flyW)}</span>`;
+}
+function tick(){
+  mpos=mpos>=238?0:mpos+1;
+  const mb=$('mbar'),mp=$('mpos');if(mb)mb.style.width=(mpos/238*100).toFixed(1)+'%';if(mp)mp.textContent=fmt(mpos);
+  if(run){left=Math.max(0,left-1);const r=$('ring'),l=$('lab'),w=$('wl');if(r)r.setAttribute('stroke-dashoffset',(C*(1-left/1500)).toFixed(1));if(l)l.textContent=fmt2(left);if(w)w.textContent=fmt2(left)}
+  const c=$('clk');if(c){const n=new Date();c.textContent=n.toLocaleDateString(lang==='en'?'en-GB':'id-ID',{weekday:'short',day:'numeric',month:'short'})+'  '+n.toLocaleTimeString(lang==='en'?'en-GB':'id-ID',{hour:'2-digit',minute:'2-digit'})}
+}
+const fit=()=>{wall.style.setProperty('--k',(wall.clientWidth/1040).toFixed(4))};
+new ResizeObserver(fit).observe(wall);fit();
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const k=()=>wall.clientWidth/1040;
+const pos=(el,dx=.5,dy=.5)=>{const s=scene.getBoundingClientRect(),r=el.getBoundingClientRect(),kk=k();return[(r.left-s.left+r.width*dx)/kk,(r.top-s.top+r.height*dy)/kk]};
+const go=(x,y,ms)=>{cur.style.transitionDuration=ms+'ms';cur.style.transform=`translate(${x}px,${y}px)`};
+async function move(el,dx,dy,ms=900){if(!el)return;const[x,y]=pos(el,dx,dy);go(x,y,ms);await wait(ms+100)}
+async function click(el){cur.classList.add('press');if(el)el.classList.add('press-fx');await wait(150);cur.classList.remove('press');if(el)el.classList.remove('press-fx');await wait(100)}
+async function loop(){
+  for(;;){
+    done=[];run=false;left=1500;shell.classList.remove('open');render();
+    go(860,360,0);await wait(1400);
+    go(520,14,1100);await wait(1250);
+    shell.classList.add('open');await wait(1300);
+    const row=content.querySelector('.trow');await move(row&&row.querySelector('.chk'));await click();
+    if(row){row.classList.add('done');await wait(700);row.classList.add('gone');}
+    const first=+row.dataset.i;await wait(650);done.push(first);
+    const cn=$('cnt');if(cn)cn.textContent=L().tasks.length-done.length;
+    $('tl').innerHTML=taskRows();await wait(900);
+    const r2=content.querySelector('.trow');await move(r2&&r2.querySelector('.chk'),.5,.5,600);await click();
+    if(r2){r2.classList.add('done');await wait(700);r2.classList.add('gone');}
+    await wait(650);done.push(+r2.dataset.i);if($('cnt'))$('cnt').textContent=L().tasks.length-done.length;$('tl').innerHTML=taskRows();
+    await wait(700);
+    const cta=$('cta');await move(cta);await click(cta);run=true;cta.textContent=L().pause;renderWing();
+    await wait(3600);
+    go(820,380,1000);await wait(450);shell.classList.remove('open');
+    await wait(5200);
+  }
+}
+document.addEventListener('ponilang',e=>{lang=e.detail in T?e.detail:'en';render();tick()});
+render();tick();
+setInterval(tick,1000);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){cur.style.display='none';shell.classList.add('open')}
+else loop();
+}
+</script>
+<script>
+{
+const D={
+en:{ih:"How to install Poni",ii:"Poni is sold directly, not through the App Store, so macOS asks you to confirm once the first time you open it. Follow these 4 steps, just once.",
+s1h:"Drag to Applications",s1p:"Open the <b>Poni.dmg</b> you downloaded and drag Poni into the <b>Applications</b> folder. Don't run it straight from the dmg window.",
+s2h:"Open it, then click Done",s2p:"Open Poni from Launchpad or Applications. macOS holds it back at first. Click <b>Done</b>, <u>not</u> Move to Trash.",
+s3h:"Click Open Anyway",s3p:"Go to <b>System Settings → Privacy &amp; Security</b>, scroll to <b>Security</b> and click <b>Open Anyway</b> next to Poni.",
+s4h:"Confirm, done",s4p:"Click <b>Open Anyway</b> again and enter your Mac password or use Touch ID. Poni opens and greets you with a welcome screen.",s4o:"Poni drops from the notch 🎉",
+in:"This is <b>a one-time step</b>. Later updates install automatically from inside Poni. On macOS 14 Sonoma you can also right-click Poni and choose <b>Open</b>."},
+id:{hint:"Coba deh: arahkan kursor atau ketuk notch, centang tugas, mulai timer fokus. ⌥Space juga bisa.",nf:"Fitur",na:"AI",np:"Harga",nq:"Tanya jawab",nt:"Coba gratis",
+h1:"Seluruh harimu, terselip di notch.",
+lead:"Poni mengubah notch MacBook jadi planner yang tenang. Arahkan kursor ke notch atau tekan ⌥Space, lalu tugas, timer fokus, dan agendamu turun. Jauhkan kursor, semuanya hilang lagi.",
+c1:"Coba gratis 14 hari",c2:"Beli Rp89rb",req:"macOS 14 Sonoma atau lebih baru. Sekali bayar, tanpa langganan.",sample:"Tugas dan acara di atas hanya contoh.",
+fh:"Planner yang tidak menghalangi",fi:"Poni tinggal di menu bar dan notch, tanpa ikon di Dock dan tanpa jendela yang bisa hilang. Semua yang kamu perlukan hari ini cukup sekali arahkan kursor.",
+f1h:"Hari ini, tanpa rasa bersalah",f1p:"Tugas yang belum selesai otomatis pindah ke besok. Geser tugas ke kiri untuk menundanya sehari.",
+f2h:"Timer fokus di samping notch",f2p:"Pomodoro atau stopwatch, dengan suara latar. Sisa waktu tetap terlihat di samping notch.",
+f3h:"Pengingat yang lembut",f3p:"Buka app pengganggu saat sedang fokus, dan Poni menepuk bahumu pelan-pelan.",
+f4h:"Kalender dan penerbangan",f4p:"Acara hari ini sekilas pandang, plus hitung mundur dan pengingat berangkat ke bandara.",
+f5h:"Sinkron dengan Pengingat",f5p:"Sinkron dua arah dengan Apple Reminders, jadi tugas juga muncul di iPhone dan Apple Watch.",
+f6h:"Rak untuk barang kecil",f6p:"Riwayat clipboard, file titipan, dan bookmark, tepat di bawah notch.",
+f7h:"Tambah cepat, lewat suara atau singkatan",f7p:"Diktekan tugas, atau ketik <b>Rapat #Kerja !besok @10</b> dan Poni langsung menyusunnya.",
+f8h:"Bahasa Inggris dan Indonesia",f8p:"Ganti bahasa kapan saja, dan pilih layar tempat panel muncul.",
+aih:"Ajak asisten AI merencanakan bersamamu",aii:"Poni punya server MCP lokal. Hubungkan ke Claude atau app AI lain, dan asisten itu bisa membaca serta mengubah tugas, catatan, dan agendamu. Semuanya tetap di Mac kamu.",
+m1:"Pindahkan semua yang belum selesai hari ini ke Kamis pagi.",m2:"Beres. 3 tugas dipindah ke Kamis 10 Des pukul 09.00 lewat <code>poni.update_tasks</code>.",m3:"Apa yang tersisa sebelum penerbangan?",m4:"Dua tugas dan telepon bank pukul 15.00. Berangkat ke bandara paling lambat 17.15.",
+badge:"Early-bird, 100 pembeli pertama",once:"sekali bayar",l1:"Semua fitur, termasuk semua update 1.x",l2:"Bisa dipakai di 2 Mac milikmu",l5:"Bayar lewat Lynk: QRIS, e-wallet, atau transfer bank",ni:"Cara instal",l3:"Trial gratis 14 hari, tanpa kartu",l4:"Garansi uang kembali 7 hari",
+buy:"Beli Poni",dl:"Unduh trial",ph:"Bayar sekali, pakai selamanya",pi:"Tanpa langganan dan tanpa akun. Begini perbandingan Poni dengan app notch lain.",
+tha:"App",thp:"Harga",tht:"Trial gratis",nook:"$24, atau $3/bulan",d14:"14 hari",yes:"Ada",no:"Tidak ada",pn:"Harga kompetitor per Desember 2026.",
+qh:"Pertanyaan",q1:"Poni jalan di Mac apa saja?",a1:"Semua Mac dengan macOS 14 Sonoma atau lebih baru. Poni dirancang untuk notch MacBook, dan kamu bisa memilih layar tempat panel muncul.",
+q2:"Di mana dataku disimpan?",a2:"Hanya di Mac kamu. Tugas disimpan di file lokal dan tidak ada yang dikirim ke server. Sinkron Pengingat dan Kalender lewat app bawaan Apple.",
+q3:"Apa yang terjadi kalau trial habis?",a3:"Tugas, catatan, dan pengaturanmu tetap aman di Mac. Panel Poni terkunci sampai kamu memasukkan kunci lisensi.",
+q4:"Bagaimana cara dapat kunci lisensi?",a4:"Setelah bayar di Lynk, kamu menerima kunci yang diawali PONI-. Buka Poni, klik ikon ✓ di menu bar → Masukkan kunci lisensi, tempel, selesai. Jalan tanpa internet dan bisa dipakai di 2 Mac milikmu.",
+q5:"Ada di Mac App Store?",a5:"Belum. Poni dijual langsung supaya semua fitur, seperti Now Playing dan rak clipboard, tetap ada. Karena itu macOS minta konfirmasi sekali saat Poni pertama dibuka. Lihat panduan instal di atas.",
+eh:"Kasih notch-mu pekerjaan.",eb:"Coba Poni gratis",foot:"Privasi · Syarat · Refund · Bantuan"},
+jv:{hint:"Jajalen: tuding utawa tutul notch, centhang tugas, wiwiti timer fokus. ⌥Space uga bisa.",nf:"Fitur",na:"AI",np:"Rega",nq:"Pitakonan",nt:"Jajal gratis",
+h1:"Sedina muput, ndhelik ing notch.",
+lead:"Poni ngowahi notch MacBook dadi planner sing ayem. Tudingna kursor menyang notch utawa pencet ⌥Space, banjur tugas, timer fokus lan agendamu mudhun. Kursor dipindhah, kabeh ilang maneh.",
+c1:"Jajal gratis 14 dina",c2:"Tuku Rp89rb",req:"macOS 14 Sonoma utawa luwih anyar. Mbayar sepisan, ora langganan.",sample:"Tugas lan acara ing ndhuwur mung conto.",
+fh:"Planner sing ora ngalang-alangi",fi:"Poni manggon ing menu bar lan notch, tanpa ikon ing Dock lan tanpa jendhela sing bisa ilang. Kabeh sing kok butuhake dina iki cukup sepisan tuding.",
+f1h:"Dina iki, tanpa rumangsa salah",f1p:"Tugas sing durung rampung pindhah dhewe menyang sesuk. Geser tugas ngiwa kanggo nundha sedina.",
+f2h:"Timer fokus ing sandhinge notch",f2p:"Pomodoro utawa stopwatch, nganggo swara latar. Sisa wektu tetep katon ing sandhinge notch.",
+f3h:"Pangeling sing alus",f3p:"Mbukak app sing ngganggu nalika fokus, Poni bakal noel pundhakmu alon-alon.",
+f4h:"Kalender lan penerbangan",f4p:"Acara dina iki sak sawangan, ditambah etungan mundur lan pangeling budhal menyang bandara.",
+f5h:"Sinkron karo Pangeling",f5p:"Sinkron rong arah karo Apple Reminders, dadi tugas uga metu ing iPhone lan Apple Watch.",
+f6h:"Rak kanggo barang cilik",f6p:"Riwayat clipboard, file titipan lan bookmark, pas ing ngisore notch.",
+f7h:"Nambah cepet, nganggo swara utawa singkatan",f7p:"Dikte tugas, utawa ketik <b>Rapat #Kerja !besok @10</b> lan Poni langsung nata.",
+f8h:"Basa Inggris lan Indonesia",f8p:"Ganti basa kapan wae, lan pilih layar ngendi panel metu.",
+aih:"Ajak asisten AI nyusun rencana bareng",aii:"Poni duwe server MCP lokal. Sambungna karo Claude utawa app AI liyane, banjur asisten iku bisa maca lan ngowahi tugas, cathetan lan agendamu. Kabeh tetep ing Mac-mu.",
+m1:"Pindhahna kabeh sing durung rampung dina iki menyang Kemis esuk.",m2:"Wis. 3 tugas dipindhah menyang Kemis 10 Des jam 09.00 liwat <code>poni.update_tasks</code>.",m3:"Kari apa sadurunge penerbanganku?",m4:"Rong tugas lan telpon bank jam 15.00. Budhal menyang bandara paling telat jam 17.15.",
+badge:"Early-bird, kanggo 100 sing tuku kapisan",once:"mbayar sepisan",l1:"Kabeh fitur, kalebu kabeh update 1.x",l2:"Bisa dienggo ing 2 Mac, pindhah kapan wae",l3:"Jajal gratis 14 dina, tanpa kertu",l4:"Garansi dhuwit bali 7 dina",
+buy:"Tuku Poni",dl:"Undhuh trial",ph:"Mbayar sepisan, dienggo selawase",pi:"Ora langganan lan ora perlu akun. Iki bandhingan Poni karo app notch liyane.",
+tha:"App",thp:"Rega",tht:"Jajal gratis",nook:"$24, utawa $3/sasi",d14:"14 dina",yes:"Ana",no:"Ora ana",pn:"Rega kompetitor per Desember 2026.",
+qh:"Pitakonan",q1:"Poni bisa mlaku ing Mac apa wae?",a1:"Kabeh Mac nganggo macOS 14 Sonoma utawa luwih anyar. Poni digawe kanggo notch MacBook, lan kowe bisa milih layar ngendi panel metu.",
+q2:"Dataku disimpen ing ngendi?",a2:"Mung ing Mac-mu. Tugas disimpen ing file lokal lan ora ana sing dikirim menyang server. Sinkron Pangeling lan Kalender liwat app gawan Apple.",
+q3:"Piye yen trial wis entek?",a3:"Tugasmu tetep ana lan isih bisa dibukak. Nambah tugas anyar butuh lisensi.",
+q4:"Piye carane oleh kunci lisensi?",a4:"Bar mbayar nang Lynk, kowe oleh kunci sing diawali PONI-. Bukak Poni, klik ikon ✓ nang menu bar → Lebokno kunci lisensi, tempel, wes. Iso tanpa internet lan iso dienggo nang 2 Mac-mu.",
+q5:"Ana ing Mac App Store?",a5:"Durung. Poni didol langsung ben kabeh fitur, kayata Now Playing lan rak clipboard, tetep ono. Mulane macOS njaluk konfirmasi pisan pas Poni pertama dibukak. Delok panduan instal nang ndhuwur.",
+eh:"Wenehi notch-mu gawean.",eb:"Jajal Poni gratis",foot:"Privasi · Syarat · Refund · Bantuan"},
+su:{hint:"Cobain atuh: arahkeun kursor atawa toél notch, centang tugas, mimitian timer fokus. ⌥Space ogé bisa.",nf:"Fitur",na:"AI",np:"Harga",nq:"Nanya",nt:"Cobain gratis",
+h1:"Sadayana poé, nyumput dina notch.",
+lead:"Poni ngajadikeun notch MacBook planner nu kalem pisan. Arahkeun kursor ka notch atawa pencét ⌥Space, tuh tugas, timer fokus, jeung agenda langsung turun. Kursorna dipindah, leungit deui. Gampang, kan?",
+c1:"Cobain gratis 14 poé",c2:"Meuli Rp89rb",req:"macOS 14 Sonoma ka luhur. Mayar sakali hungkul, teu aya langganan.",sample:"Tugas jeung acara di luhur mah ukur conto.",
+fh:"Planner nu teu ngaganggu",fi:"Poni mah cicingna di menu bar jeung notch. Teu aya ikon di Dock, teu aya jandéla nu nyelap. Sagala keur poé ieu, tinggal arahkeun kursor wé.",
+f1h:"Poé ieu, santai wé",f1p:"Tugas nu can bérés otomatis ngalih ka isukan. Geser ka kénca mun rék ditunda sapoé.",
+f2h:"Timer fokus gigireun notch",f2p:"Pomodoro atawa stopwatch, aya sora latarna sagala. Sésa waktuna tetep katémbong gigireun notch.",
+f3h:"Diingetan sacara halus",f3p:"Mun keur fokus tuluy muka app nu ngaganggu, Poni ngingetan lalaunan. Teu galak, kalem wé.",
+f4h:"Kalénder jeung penerbangan",f4p:"Acara poé ieu sakali tingali, plus itungan mundur jeung panginget mun geus waktuna angkat ka bandara.",
+f5h:"Nyambung jeung Pangéling",f5p:"Singkron dua arah jeung Apple Reminders, jadi tugasna némbongan ogé di iPhone jeung Apple Watch.",
+f6h:"Rak keur barang leutik",f6p:"Riwayat clipboard, file titipan, jeung bookmark, aya di handapeun notch.",
+f7h:"Nambah gancang, ku sora atawa singketan",f7p:"Diktékeun wé tugasna, atawa ketik <b>Rapat #Kerja !besok @10</b>, engké Poni nu ngatur.",
+f8h:"Basa Inggris jeung Indonésia",f8p:"Ganti basa iraha waé, sakalian pilih layar mana nu dipaké panel.",
+aih:"Rencanakeun bareng asistén AI",aii:"Poni boga server MCP lokal. Sambungkeun ka Claude atawa app AI séjén, asisténna bisa maca jeung ngarobah tugas, catetan, jeung agenda. Sadayana tetep aya di Mac sorangan.",
+m1:"Pindahkeun nu can bérés poé ieu ka Kemis isuk, nya.",m2:"Siap! 3 tugas geus dipindah ka Kemis 10 Des jam 09.00 ngaliwatan <code>poni.update_tasks</code>.",m3:"Kari naon deui saméméh penerbangan?",m4:"Kari dua tugas jeung nelepon bank jam 15.00. Angkat ka bandara paling telat jam 17.15, nya.",
+badge:"Early-bird, keur 100 nu meuli munggaran",once:"mayar sakali",l1:"Sadaya fitur, kaasup sadaya update 1.x",l2:"Bisa dipaké di 2 Mac, rék pindah iraha waé ogé bisa",l3:"Cobain gratis 14 poé, teu kudu kartu",l4:"Duit balik mun teu cocok, dina 7 poé",
+buy:"Meuli Poni",dl:"Unduh trial",ph:"Mayar sakali, dipaké salawasna",pi:"Teu aya langganan, teu kudu nyieun akun. Kieu bandinganana jeung app notch séjén.",
+tha:"App",thp:"Harga",tht:"Coba gratis",nook:"$24, atawa $3/bulan",d14:"14 poé",yes:"Aya",no:"Teu aya",pn:"Harga kompetitor per Désémber 2026.",
+qh:"Nu sok ditanyakeun",q1:"Poni bisa dipaké di Mac naon waé?",a1:"Sadaya Mac nu maké macOS 14 Sonoma ka luhur. Poni dijieun keur notch MacBook, tapi layarna bisa dipilih sorangan.",
+q2:"Data disimpen di mana?",a2:"Ngan di Mac sorangan. Tugas disimpen dina file lokal, teu aya nu dikirim ka server. Singkron Pangéling jeung Kalénder ngaliwatan app bawaan Apple.",
+q3:"Mun trial-na béak kumaha?",a3:"Tenang, tugasna tetep aya jeung bisa dibuka. Ngan mun rék nambah tugas anyar, kudu boga lisénsi.",
+q4:"Kumaha carana meunang kodeu lisénsi?",a4:"Sanggeus mayar di Lynk, anjeun meunang kodeu nu dimimitian ku PONI-. Buka Poni, klik ikon ✓ di menu bar → Asupkeun kodeu lisénsi, témpélkeun, bérés. Jalan tanpa internét jeung bisa dipaké di 2 Mac anjeun.",
+q5:"Aya di Mac App Store teu?",a5:"Can aya. Poni dijual langsung supaya sadaya fitur, kayaning Now Playing jeung rak clipboard, tetep aya. Ku kituna macOS ménta konfirmasi sakali waktu Poni munggaran dibuka. Tingali pituduh instal di luhur.",
+eh:"Hayu, notch-na dipaké gawé.",eb:"Cobain Poni gratis",foot:"Privasi · Sarat · Refund · Bantuan"}
+};
+const els=[...document.querySelectorAll('[data-k]')];
+const en={};els.forEach(e=>{en[e.dataset.k]=e.innerHTML});
+const btns=[...document.querySelectorAll('.lang button')];
+const set=l=>{
+  const d=D[l]||en;
+  els.forEach(e=>{e.innerHTML=d[e.dataset.k]??en[e.dataset.k]});
+  document.documentElement.lang=l;
+  btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+  document.dispatchEvent(new CustomEvent('ponilang',{detail:l}));
+  try{localStorage.setItem('poni-lang',l)}catch(_){}
+};
+btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));
+let start='en';
+try{start=localStorage.getItem('poni-lang')||''}catch(_){start=''}
+if(!['en','id','jv','su'].includes(start))start='id'; // pasar utama Indonesia
+set(start);
+}
+</script>
+</body>
+</html>

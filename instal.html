@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara instal Poni</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121019);--ink:light-dark(#1b1622,#f3eef6);--mute:light-dark(#5d5566,#b3a9bb);--line:light-dark(#ece6ee,#2a2533);--soft:light-dark(#fff1ec,#1d1824);--coral:#ff856b;--coralink:light-dark(#d2533a,#ff9c86);--mint:#73d1ad;--panel:#17131d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid transparent;white-space:nowrap}
+.btn.main{background:var(--coral);color:#24110c}
+.btn.main:hover{background:#ff9a84}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--coral)}
+.btn:focus-visible,nav a:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 12px;text-wrap:balance}
+.small{font-size:14px;color:var(--mute);margin:12px 0 0}
+.intro{max-width:60ch;color:var(--mute);margin:0}
+h3{font-weight:700}
+.after{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:8px}
+.after div{padding:18px;border:1px solid var(--line);border-radius:16px}
+.after h4{margin:0 0 6px}.after p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:760px){.after{grid-template-columns:1fr}}
+/* Panduan instal (Gatekeeper) */
+.install .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:st;list-style:none;padding:0;margin:0}
+.steps li{display:flex;flex-direction:column;gap:12px}
+.steps h3{margin:0;font-size:17px;display:flex;gap:10px;align-items:baseline}
+.steps h3::before{counter-increment:st;content:counter(st);flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--coral);color:#24110c;font-size:14px;font-weight:800}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+.shot{aspect-ratio:4/3;border-radius:18px;background:linear-gradient(150deg,#3b4170,#7d5a7e 60%,#c77d6e);display:grid;place-items:center;padding:14px;position:relative;overflow:hidden}
+.mwin{width:100%;background:#f5f3f6;color:#1d1a21;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.35);font:12px/1.35 Inter,system-ui,sans-serif;overflow:hidden}
+@media (prefers-color-scheme:dark){.mwin{background:#2a2730;color:#f1edf4}}
+.mwin .tb{display:flex;gap:6px;padding:8px 10px;align-items:center;border-bottom:1px solid rgba(127,127,127,.2)}
+.mwin .tb i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.mwin .tb i:nth-child(2){background:#febc2e}.mwin .tb i:nth-child(3){background:#28c840}
+.mwin .tb span{margin-left:auto;margin-right:auto;font-weight:600;font-size:11px;opacity:.7}
+.dmg{display:flex;align-items:center;justify-content:space-around;padding:22px 10px}
+.ico{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px}
+.ico .app{width:48px;height:48px;border-radius:12px;background:#17131d;display:grid;place-items:center}
+.ico .fold{width:52px;height:42px;border-radius:6px;background:linear-gradient(#7cc0f5,#4a9be0);position:relative}
+.ico .fold::before{content:"";position:absolute;left:4px;top:-6px;width:20px;height:8px;border-radius:3px 3px 0 0;background:#7cc0f5}
+.arrow{font-size:26px;color:var(--coral);font-weight:800}
+.dlg{width:74%;text-align:center;padding:10px 12px 10px}
+.dlg .warn{width:34px;height:34px;margin:0 auto 6px;position:relative}
+.dlg .warn .app{width:34px;height:34px;border-radius:10px;background:#17131d;display:grid;place-items:center}
+.dlg .warn b{position:absolute;right:-6px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#f5b400;color:#1d1a21;font-size:13px;display:grid;place-items:center}
+.dlg h4{margin:0 0 4px;font-size:13px}
+.dlg p{margin:0 0 8px;font-size:10px;opacity:.75}
+.dlg .bt{display:grid;gap:6px}
+.dlg .bt span,.set .row span.b{display:block;padding:5px 8px;border-radius:7px;background:rgba(127,127,127,.18);font-weight:600;font-size:11px}
+.dlg .bt span.pri{background:#2f7cf6;color:#fff}
+.hl{outline:3px solid var(--coral);outline-offset:2px;position:relative}
+.set{display:grid;grid-template-columns:38% 62%;min-height:150px}
+.set .side{background:rgba(127,127,127,.1);padding:8px 6px;display:grid;gap:3px;align-content:start;font-size:10.5px}
+.set .side span{padding:3px 6px;border-radius:5px}
+.set .side span.on{background:#2f7cf6;color:#fff}
+.set .main{padding:10px;display:grid;gap:8px;align-content:start}
+.set .main h5{margin:0;font-size:12px}
+.set .row{display:grid;gap:6px;padding:8px;border-radius:8px;background:rgba(127,127,127,.12);font-size:10.5px}
+.set .row span.b{justify-self:start}
+.gcur{position:absolute;width:22px;height:22px;right:-16px;bottom:-18px}
+.ok{display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-align:center;font:600 13px/1.3 Inter,system-ui,sans-serif}
+.ok .notch{width:150px;height:64px;background:#17131d;border-radius:0 0 18px 18px;display:flex;gap:5px;padding:10px;align-items:flex-end}
+.ok .notch i{flex:1;height:30px;border-radius:6px;background:rgba(255,255,255,.18)}.ok .notch i:first-child{background:var(--coral)}
+.note{margin-top:22px;padding:14px 18px;border-radius:16px;background:var(--soft);font-size:15px}
+.note b{color:var(--coralink)}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.install .head{grid-template-columns:1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section class="band install" id="instal">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-k="ih">Cara instal Poni</h2>
+      <p class="intro" data-k="ii">Poni dijual langsung, bukan lewat App Store. Karena itu, saat pertama dibuka macOS akan minta konfirmasi sekali. Ikuti 4 langkah ini, cukup sekali saja.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="shot" aria-hidden="true"><div class="mwin"><div class="tb"><i></i><i></i><i></i><span>Poni</span></div>
+          <div class="dmg"><div class="ico"><div class="app"><svg width="30" height="30" viewBox="0 0 28 28"><rect x="2" y="4" width="24" height="20" rx="6" fill="#ff856b"/><path d="M9 4h10v4a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z" fill="#17131d"/><circle cx="14" cy="17" r="3" fill="#73d1ad"/></svg></div>Poni</div><div class="arrow">→</div><div class="ico"><div class="fold"></div>Applications</div></div>
+        </div></div>
+        <h3 data-k="s1h">Seret ke Applications</h3>
+        <p data-k="s1p">Buka <b>Poni.dmg</b> yang kamu unduh, lalu seret ikon Poni ke folder <b>Applications</b>. Jangan jalankan langsung dari jendela dmg.</p>
+      </li>
+      <li>
+        <div class="shot" aria-hidden="true"><div class="mwin dlg">
+          <div class="warn"><div class="app"><svg width="24" height="24" viewBox="0 0 28 28"><rect x="2" y="4" width="24" height="20" rx="6" fill="#ff856b"/><path d="M9 4h10v4a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z" fill="#17131d"/></svg></div><b>!</b></div>
+          <h4>“Poni” tidak dibuka</h4>
+          <p>Apple tidak dapat memverifikasi bahwa “Poni” bebas dari malware…</p>
+          <div class="bt"><span class="pri hl">Selesai</span><span>Pindahkan ke Tong Sampah</span></div>
+        </div></div>
+        <h3 data-k="s2h">Buka, lalu klik Selesai</h3>
+        <p data-k="s2p">Buka Poni dari Launchpad atau folder Applications. macOS akan menahannya dulu. Klik <b>Selesai</b>, <u>bukan</u> Pindahkan ke Tong Sampah.</p>
+      </li>
+      <li>
+        <div class="shot" aria-hidden="true"><div class="mwin"><div class="tb"><i></i><i></i><i></i><span>Privasi &amp; Keamanan</span></div>
+          <div class="set"><div class="side"><span>Wi-Fi</span><span>Bluetooth</span><span>Umum</span><span>Notifikasi</span><span class="on">Privasi &amp; Keamanan</span><span>Touch ID</span></div>
+          <div class="main"><h5>Keamanan</h5><div class="row">“Poni” diblokir untuk melindungi Mac Anda.<span class="b hl">Tetap Buka<svg class="gcur" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div></div></div>
+        </div></div>
+        <h3 data-k="s3h">Klik Tetap Buka</h3>
+        <p data-k="s3p">Buka <b>Pengaturan Sistem → Privasi &amp; Keamanan</b>, gulir ke bagian <b>Keamanan</b>, lalu klik <b>Tetap Buka</b> di samping tulisan Poni.</p>
+      </li>
+      <li>
+        <div class="shot" aria-hidden="true"><div class="ok"><div class="notch"><i></i><i></i><i></i></div><span data-k="s4o">Poni turun dari notch 🎉</span></div></div>
+        <h3 data-k="s4h">Konfirmasi, selesai</h3>
+        <p data-k="s4p">Klik <b>Tetap Buka</b> sekali lagi dan masukkan password Mac atau Touch ID. Poni terbuka dan menyapamu dengan layar sambutan.</p>
+      </li>
+    </ol>
+    <p class="note" data-k="in">Ini <b>cuma sekali</b>. Update berikutnya terpasang otomatis dari dalam Poni, tanpa langkah ini lagi. Di macOS berbahasa Inggris, tombolnya bernama <b>Open Anyway</b>. Di macOS 14 Sonoma kamu juga bisa klik kanan Poni lalu pilih <b>Buka</b>.</p>
+  </div>
+</section>
+
+<section class="band" id="lanjut">
+  <div class="wrap">
+    <h2>Setelah Poni terbuka</h2>
+    <div class="after">
+      <div><h4>1. Izinkan yang perlu</h4><p>Layar sambutan menjelaskan tiap izin: Kalender, Pengingat, Notifikasi, dan Aksesibilitas (opsional, untuk pesan WhatsApp di notch).</p></div>
+      <div><h4>2. Masukkan kunci</h4><p>Klik ikon ✓ di menu bar → <b>Masukkan kunci lisensi…</b>, tempel kunci <b>PONI-…</b> dari pesan pembelian, lalu <b>Aktifkan</b>.</p></div>
+      <div><h4>3. Mulai pakai</h4><p>Klik notch atau tekan <b>⌥ Space</b> dari app mana saja. Update berikutnya datang otomatis.</p></div>
+    </div>
+    <p class="small">Masih mentok? Balas pesan pembelianmu, kami bantu.</p>
+    <p style="margin-top:20px"><a class="btn main" href="https://stenor-png.github.io/poni-updates/Poni.dmg">Unduh Poni.dmg</a></p>
+  </div>
+</section>
+</body>
+</html>
