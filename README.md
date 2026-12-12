@@ -1,1 +1,1 @@
-File unduhan dan pembaruan Poni. Kode Poni ada di repo privat.
+Situs, unduhan, dan pembaruan Poniyem. Kode Poniyem ada di repo privat.
